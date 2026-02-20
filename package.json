@@ -1,0 +1,14 @@
+{
+  "name": "amazon-clone-backend",
+  "version": "1.0.0",
+  "description": "Amazon clone backend with Express and MySQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "express": "^4.19.2",
+    "mysql2": "^3.17.2"
+  }
+}

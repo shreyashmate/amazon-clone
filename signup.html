@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Clone - Create Account</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+    <main class="auth-page">
+        <a href="index.html" class="auth-logo-link">
+            <img src="img/amazon_logo.png" alt="Amazon Logo" class="auth-logo">
+        </a>
+
+        <section class="auth-card">
+            <h1>Create account</h1>
+            <form id="signup-form" class="auth-form" action="#" method="post">
+                <label for="signup-name">Your name</label>
+                <input id="signup-name" name="name" type="text" placeholder="First and last name" required>
+
+                <label for="signup-email">Email</label>
+                <input id="signup-email" name="email" type="email" placeholder="Enter your email" required>
+
+                <label for="signup-password">Password</label>
+                <input id="signup-password" name="password" type="password" placeholder="At least 6 characters" minlength="6" required>
+
+                <label for="signup-confirm">Re-enter password</label>
+                <input id="signup-confirm" name="confirm_password" type="password" placeholder="Re-enter password" minlength="6" required>
+
+                <button type="submit" class="auth-btn-primary">Create your account</button>
+            </form>
+
+            <p class="auth-disclaimer">
+                By creating an account, you agree to Amazon Clone's Conditions of Use and Privacy Notice.
+            </p>
+
+            <div class="auth-divider"></div>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="login.html">Sign in</a>
+            </p>
+        </section>
+        <p id="signup-message" class="auth-disclaimer"></p>
+    </main>
+
+    <script>
+        (function () {
+            const form = document.getElementById('signup-form');
+            const message = document.getElementById('signup-message');
+            if (!form) return;
+
+            form.addEventListener('submit', async function (event) {
+                event.preventDefault();
+
+                const name = document.getElementById('signup-name')?.value.trim();
+                const email = document.getElementById('signup-email')?.value.trim();
+                const password = document.getElementById('signup-password')?.value;
+                const confirm = document.getElementById('signup-confirm')?.value;
+
+                if (password !== confirm) {
+                    if (message) message.textContent = 'Passwords do not match.';
+                    return;
+                }
+
+                try {
+                    const res = await fetch('/api/auth/signup', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name, email, password })
+                    });
+
+                    const data = await res.json();
+                    if (!res.ok) {
+                        if (message) message.textContent = data.message || 'Signup failed.';
+                        return;
+                    }
+
+                    localStorage.removeItem('auth_logged_in');
+                    localStorage.removeItem('auth_user');
+                    sessionStorage.setItem('auth_logged_in', 'true');
+                    sessionStorage.setItem('auth_user', JSON.stringify(data.user));
+
+                    if (message) message.textContent = 'Account created successfully. Redirecting...';
+                    setTimeout(() => { window.location.href = 'index.html'; }, 800);
+                } catch (_error) {
+                    if (message) message.textContent = 'Server error. Please try again.';
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
+
+

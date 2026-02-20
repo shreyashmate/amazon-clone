@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Clone - Returns & Orders</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar">
+            <div class="nav-left">
+                <a href="index.html" class="logo">
+                    <img src="img/amazon_logo.png" alt="Amazon Logo">
+                </a>
+                <div class="location">
+                    <i class="fa-solid fa-box"></i>
+                    <div class="loc-text">
+                        <span class="deliver">Your</span>
+                        <span class="country">Returns & Orders</span>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-right">
+                <a href="index.html" class="nav-item">
+                    <span class="hello">Continue</span>
+                    <span class="account">Shopping</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="admin-page">
+        <section class="admin-head">
+            <h1>Your Orders</h1>
+            <div class="admin-tools">
+                <input id="order-search" type="text" placeholder="Search by order ID or product">
+            </div>
+        </section>
+        <section id="user-orders" class="admin-orders"></section>
+    </main>
+
+    <script src="returns.js"></script>
+</body>
+</html>

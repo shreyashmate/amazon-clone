@@ -1,0 +1,50 @@
+Full Project Description (Amazon Clone)
+
+This project is a full-stack Amazon Clone built for learning modern web development with a real e-commerce workflow. It includes a responsive frontend (HTML, CSS, JavaScript) and a backend powered by Node.js, Express, and MySQL. Users can browse products, sign up/login, place orders, and track them, while admins can manage and analyze all orders through a dedicated dashboard.
+
+Features Included
+
+Amazon-style responsive UI with:
+Homepage, product page, login/signup pages, order checkout page, returns/orders page, and admin panel
+Dynamic homepage interactions:
+Hero image slider with manual arrows + auto-rotate
+Mobile menu toggle
+Language dropdown UI
+Search/cart UI interactions
+Product navigation flow:
+Clicking category/product cards passes selected product data to product.html
+Product data handled via query params + sessionStorage
+Authentication system:
+User signup and login using backend APIs
+Password hashing (SHA-256) before DB storage
+Session-based auth state in sessionStorage
+Route protection with redirect to login and next URL support
+Checkout & order placement:
+Secure checkout form with customer details + payment method
+Dynamic order summary (price, quantity, total calculation)
+Order creation with unique order ID and database persistence
+User order tracking:
+Returns & Orders page fetches logged-in user’s orders
+Search by order ID/product
+Admin order management:
+View all orders with customer and product details
+Update status (Placed, Packed, Shipped, Delivered, Cancelled)
+Delete individual orders
+Clear orders by selected filter scope
+Time-based filters: today, yesterday, last 7 days, last 30 days, history, all
+Reports dashboard: total orders, today/week/month counts, delivered/cancelled, revenue
+Backend/API layer:
+REST APIs for auth and order CRUD/status updates
+Health check endpoint
+Static file serving
+Database setup:
+Auto-creates database/tables if missing
+users and orders schema with indexes for performance
+Environment-driven config:
+.env support for DB host/user/password/name/port and app port
+Tech Stack
+
+Frontend: HTML5, CSS3, JavaScript (Vanilla), Font Awesome
+Backend: Node.js, Express
+Database: MySQL (mysql2/promise)
+Config: dotenv

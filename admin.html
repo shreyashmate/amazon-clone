@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="img/amazon_logo.png">
+    <title>Amazon Clone - Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar">
+            <div class="nav-left">
+                <a href="index.html" class="logo">
+                    <img src="img/amazon_logo.png" alt="Amazon Logo">
+                </a>
+                <div class="location">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <div class="loc-text">
+                        <span class="deliver">Control Center</span>
+                        <span class="country">Admin Panel</span>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-right">
+                <a href="index.html" class="nav-item">
+                    <span class="hello">Back to</span>
+                    <span class="account">Home</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="admin-page">
+        <aside class="admin-sidebar">
+            <button class="sidebar-btn" data-filter="refresh">Refresh</button>
+            <button class="sidebar-btn" data-filter="today">Today Order</button>
+            <button class="sidebar-btn" data-filter="yesterday">Yesterdays Order</button>
+            <button class="sidebar-btn" data-filter="week">Week Order</button>
+            <button class="sidebar-btn" data-filter="month">Month Order</button>
+            <button class="sidebar-btn active" data-filter="all">All Order</button>
+            <button class="sidebar-btn" data-filter="history">Order History</button>
+            <button class="sidebar-btn" data-filter="reports">Reports</button>
+        </aside>
+
+        <div class="admin-layout">
+            <section class="admin-content">
+                <section class="admin-head">
+                    <h1 id="admin-title">Manage All Orders</h1>
+                    <div class="admin-tools">
+                        <input id="order-search" type="text" placeholder="Search by order ID or customer name">
+                        <button id="clear-orders" type="button">Clear All Orders</button>
+                    </div>
+                </section>
+
+                <section id="admin-reports" class="admin-reports"></section>
+                <section id="admin-orders" class="admin-orders"></section>
+            </section>
+        </div>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="img/amazon_logo.png">
+    <title>Amazon Clone - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body login-page">
+    <main class="auth-page">
+        <a href="index.html" class="auth-logo-link">
+            <img src="img/amazon_logo.png" alt="Amazon Logo" class="auth-logo">
+        </a>
+
+        <section class="auth-card">
+            <h1>Sign in</h1>
+            <form id="login-form" class="auth-form" action="#" method="post">
+                <label for="login-email">Email</label>
+                <input id="login-email" name="email" type="email" placeholder="Enter your email" required>
+
+                <label for="login-password">Password</label>
+                <input id="login-password" name="password" type="password" placeholder="Enter your password" required>
+
+                <button type="submit" class="auth-btn-primary">Sign in</button>
+            </form>
+
+            <p class="auth-disclaimer">
+                By continuing, you agree to Amazon Clone's Conditions of Use and Privacy Notice.
+            </p>
+
+            <div class="auth-divider"></div>
+
+            <p class="auth-switch">
+                New to Amazon Clone?
+                <a href="signup.html">Create your account</a>
+            </p>
+        </section>
+        <p id="login-message" class="auth-disclaimer"></p>
+
+        <div class="secure-tips">
+                <h3>Secure password tips:</h3>
+                <p>Use at least 8 characters, a combination of numbers and letters is best.</p>
+                <p>Do not use the same password you have used with us previously.</p>
+                <p>Do not use dictionary words, your name, e-mail address, mobile phone number or other personal information that can be easily obtained.</p>
+                <p>Do not use the same password for multiple online accounts.</p>
+            </div>
+    </main>
+
+    <script>
+        (function () {
+            const form = document.getElementById('login-form');
+            const message = document.getElementById('login-message');
+            if (!form) return;
+
+            localStorage.removeItem('auth_logged_in');
+            localStorage.removeItem('auth_user');
+
+            const isLoggedIn = sessionStorage.getItem('auth_logged_in') === 'true';
+            let existingUser = null;
+            try {
+                existingUser = JSON.parse(sessionStorage.getItem('auth_user') || 'null');
+            } catch (_error) {
+                existingUser = null;
+            }
+            if (isLoggedIn && (existingUser?.id || existingUser?.email || existingUser?.fullName || existingUser?.name)) {
+                const params = new URLSearchParams(window.location.search);
+                const next = params.get('next');
+                window.location.href = next || 'index.html';
+                return;
+            }
+
+            form.addEventListener('submit', async function (event) {
+                event.preventDefault();
+
+                const email = document.getElementById('login-email')?.value.trim();
+                const password = document.getElementById('login-password')?.value;
+
+                try {
+                    const res = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password })
+                    });
+
+                    const data = await res.json();
+                    if (!res.ok) {
+                        if (message) message.textContent = data.message || 'Login failed.';
+                        return;
+                    }
+
+                    sessionStorage.setItem('auth_logged_in', 'true');
+                    sessionStorage.setItem('auth_user', JSON.stringify(data.user));
+
+                    const params = new URLSearchParams(window.location.search);
+                    const next = params.get('next');
+                    window.location.href = next || 'order.html';
+                } catch (_error) {
+                    if (message) message.textContent = 'Server error. Please try again.';
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
+
+

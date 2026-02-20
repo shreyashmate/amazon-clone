@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="img/amazon_logo.png">
+    <title>Amazon Clone - Order</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .ord-header {
+            position: sticky;
+            top: 0;
+            z-index: 1100;
+        }
+
+        .ord-navbar {
+            min-height: 60px;
+            background: #131921;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem 1rem;
+        }
+
+        .ord-navbar .logo {
+            display: flex;
+            align-items: center;
+            padding: 0.45rem;
+            border: 1px solid transparent;
+            border-radius: 3px;
+        }
+
+        .ord-navbar .logo:hover {
+            border-color: #ffffff;
+        }
+
+        .ord-navbar .logo img {
+            width: 100px;
+            margin-top: 8px;
+        }
+
+        .ord-text {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+        }
+
+        .ord-text::before {
+            content: "\f023";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .ord-text {
+                font-size: 0.9rem;
+            }
+
+            .ord-navbar .logo img {
+                width: 85px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="ord-header">
+        <nav class="ord-navbar">
+                <a href="index.html" class="logo">
+                    <img src="img/amazon_logo.png" alt="Amazon Logo">
+                </a>
+
+                <div class="ord-text">
+                    <span class="Checkout">Secure Checkout</span>
+                </div>
+
+                <a href="login.html" class="nav-item nav-account" id="nav-account-link">
+                    <span class="hello">Hello, sign in</span>
+                    <span class="account">Account & Lists</span>
+                </a>
+
+                <a href="returns.html" class="nav-item">
+                    <span class="hello">Returns</span>
+                    <span class="account">& Orders</span>
+                </a>
+
+                <a href="#" class="cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">0</span>
+                    <span class="cart-text">Cart</span>
+                </a>
+        </nav>
+    </header>
+
+    <main class="order-page">
+        <section class="order-layout">
+            <section class="order-form-card">
+                <h1>Place your order</h1>
+                <form id="order-form" class="order-form" action="#" method="post">
+                    <label for="full-name">Full name</label>
+                    <input id="full-name" name="full_name" type="text" placeholder="Enter full name" required>
+
+                    <label for="phone">Phone number</label>
+                    <input id="phone" name="phone" type="tel" placeholder="Enter phone number" required>
+
+                    <label for="address">Delivery address</label>
+                    <textarea id="address" name="address" rows="3" placeholder="Enter complete address" required></textarea>
+
+                    <label for="city">City</label>
+                    <input id="city" name="city" type="text" placeholder="City" required>
+
+                    <label for="state">State</label>
+                    <input id="state" name="state" type="text" placeholder="State" required>
+
+                    <label for="pincode">Pincode</label>
+                    <input id="pincode" name="pincode" type="text" placeholder="Pincode" required>
+
+                    <label for="payment">Payment method</label>
+                    <select id="payment" name="payment" required>
+                        <option value="cod">Cash on Delivery</option>
+                        <option value="upi">UPI</option>
+                        <option value="card">Credit/Debit Card</option>
+                        <option value="netbanking">Net Banking</option>
+                    </select>
+
+                    <button class="order-btn" type="submit">Place Order</button>
+                </form>
+                <p id="order-message" class="order-message" aria-live="polite"></p>
+            </section>
+
+            <aside class="order-summary-card">
+                <h2>Order summary</h2>
+                <div class="summary-product">
+                    <img id="summary-img" src="img/Laptops.jpg" alt="Selected product">
+                    <div>
+                        <p id="summary-title" class="summary-title">Selected Product</p>
+                        <p id="summary-desc" class="summary-desc">Product description will appear here.</p>
+                    </div>
+                </div>
+                <div class="summary-row"><span>Price</span><strong id="summary-price">Rs. 0</strong></div>
+                <div class="summary-row"><span>Quantity</span><strong id="summary-qty">1</strong></div>
+                <div class="summary-row"><span>Delivery</span><strong>FREE</strong></div>
+                <div class="summary-row total"><span>Total</span><strong id="summary-total">Rs. 0</strong></div>
+            </aside>
+        </section>
+    </main>
+    
+    <footer class="site-footer">
+    <a href="#" class="footer-top">Back to top</a>
+
+    <div class="footer-bottom">
+            <img src="img/amazon_logo.png" alt="Amazon Logo">
+            <p>© 2026 Amazon Clone. Built for learning.</p>
+        </div>
+    </footer>
+
+    <script src="order.js"></script>
+</body>
+</html>

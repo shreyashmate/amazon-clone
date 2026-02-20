@@ -1,0 +1,270 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="img/amazon_logo.png">
+    <title>Amazon Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar">
+            <div class="nav-left">
+                <a href="#" class="logo">
+                    <img src="img/amazon_logo.png" alt="Amazon Logo">
+                </a>
+                <div class="location">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div class="loc-text">
+                        <span class="deliver">Deliver to</span>
+                        <span class="country">India</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-search">
+                <div class="search-select">
+                    <select>
+                        <option>All</option>
+                    </select>
+                </div>
+                <input type="text" placeholder="Search Amazon">
+                <div class="search-icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <div class="language-select">
+                    <img src="img/Flag-India.webp" alt="India Flag" style="width: 20px; height: 14px; border-radius: 2px; vertical-align: middle;">
+                    <span>EN</span>
+                    <i class="fa-solid fa-caret-down"></i>
+                </div>
+
+                <a href="login.html" class="nav-item nav-account" id="nav-account-link">
+                    <span class="hello">Hello, sign in</span>
+                    <span class="account">Account & Lists</span>
+                </a>
+
+                <a href="returns.html" class="nav-item">
+                    <span class="hello">Returns</span>
+                    <span class="account">& Orders</span>
+                </a>
+
+                <a href="#" class="cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">0</span>
+                    <span class="cart-text">Cart</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="sub-navbar">
+            <div class="menu-icon">
+                <i class="fa-solid fa-bars"></i>
+                <span>All</span>
+            </div>
+            <div class="sub-nav-links">
+                <a href="#">Today's Deals</a>
+                <a href="#">Customer Service</a>
+                <a href="#">Registry</a>
+                <a href="#">Gift Cards</a>
+                <a href="#">Sell</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <section class="hero-section">
+            <button class="hero-arrow hero-arrow-left" aria-label="Previous hero image">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button class="hero-arrow hero-arrow-right" aria-label="Next hero image">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <div class="hero-content">
+                <div class="hero-copy">
+                    <p class="hero-tag">Limited-Time Deals</p>
+                    <h1>Big Savings on Everyday Essentials</h1>
+                    <p class="hero-desc">Discover top picks across electronics, home, fashion, and more with fresh offers updated daily.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="multi-asin-section">
+            <article class="multi-asin-card">
+                <h2>Revamp your home in style</h2>
+                <div class="asin-grid">
+                    <a href="#" class="asin-item">
+                        <img src="img/Home_decor.jpg" alt="Home decor">
+                        <span>Home Decor</span>
+                    </a>
+                    <a href="#" class="asin-item">
+                        <img src="img/Home_furnishings.jpg" alt="Home furnishings">
+                        <span>Furnishings</span>
+                    </a>
+                    <a href="#" class="asin-item">
+                        <img src="img/Home_storage.jpg" alt="Home storage">
+                        <span>Storage</span>
+                    </a>
+                    <a href="#" class="asin-item">
+                        <img src="img/Home_lighting.jpg" alt="Home lighting">
+                        <span>Lighting</span>
+                    </a>
+                </div>
+                <a href="#" class="asin-link">See more</a>
+            </article>
+
+            <article class="multi-asin-card">
+                <h2>Appliances for your kitchen</h2>
+                <div class="asin-grid">
+                    <a href="#" class="asin-item">
+                        <img src="img/KitchenAppliances.jpg" alt="Kitchen appliances">
+                        <span>Kitchen</span>
+                    </a>
+                    <a href="#" class="asin-item">
+                        <img src="img/Appliances.jpg" alt="Home appliances">
+                        <span>Home Appliances</span>
+                    </a>
+                    <a href="#" class="asin-item">
+                        <img src="img/washing.jpg" alt="Washing machine">
+                        <span>Washing</span>
+                    </a>
+                    <a href="#" class="asin-item">
+                        <img src="img/ABdelivery.jpg" alt="Fast delivery">
+                        <span>Fast Delivery</span>
+                    </a>
+                </div>
+                <a href="product.html" class="asin-link">Shop now</a>
+            </article>
+
+            <article class="multi-asin-card">
+                <h2>Work and study essentials</h2>
+                <div class="asin-grid">
+                    <a href="#" class="asin-item">
+                        <img src="img/Laptops.jpg" alt="Laptops">
+                        <span>Laptops</span>
+                    </a>
+                    <a href="#" class="asin-item">
+                        <img src="img/OfficeChairs.jpg" alt="Office chairs">
+                        <span>Office Chairs</span>
+                    </a>
+                    <a href="#" class="asin-item">
+                        <img src="img/top_photo.jpg" alt="Top picks">
+                        <span>Top Picks</span>
+                    </a>
+                    <a href="#" class="asin-item">
+                        <img src="img/dog_img.jpg" alt="Pet essentials">
+                        <span>Pet Essentials</span>
+                    </a>
+                </div>
+                <a href="#" class="asin-link">Explore all</a>
+            </article>
+        </section>
+            <div class="shop-section">
+        <div class="box1 box">
+            <div class="box-content">
+                <h2>Clothes</h2>
+                <a href="product.html"><div class="box-img" style="background-image: url('img/box1_image.jpg');"></div></a>
+                <p><a href="product.html">See more</a></p>
+            </div>
+        </div>
+        <div class="box2 box">
+            <div class="box-content">
+                <h2>Health & Personal Care</h2>
+                <a href="product.html"><div class="box-img" style="background-image: url('img/box2_image.jpg');"></div></a>
+                <p><a href="product.html">See more</a></p>
+            </div>
+        </div>
+        <div class="box3 box">
+            <div class="box-content">
+                <h2>Furniture</h2>
+                <a href="product.html"><div class="box-img" style="background-image: url('img/box3_image.jpg');"></div></a>
+                <p><a href="product.html">See more</a></p>
+            </div>
+        </div>
+        <div class="box4 box">
+            <div class="box-content">
+                <h2>Electronics</h2>
+                <a href="product.html"><div class="box-img" style="background-image: url('img/box4_image.jpg');"></div></a>
+                <p><a href="product.html">See more</a></p>
+            </div>
+        </div>
+        <div class="box1 box">
+            <div class="box-content">
+                <h2>Beauty picks</h2>
+                <a href="product.html"><div class="box-img" style="background-image: url('img/box5_image.jpg');"></div></a>
+                <p><a href="product.html">See more</a></p>
+            </div>
+        </div>
+        <div class="box2 box">
+            <div class="box-content">
+                <h2>Pet care</h2>
+                <a href="product.html"><div class="box-img" style="background-image: url('img/dog_img.jpg');"></div></a>
+                <p><a href="product.html">See more</a></p>
+            </div>
+        </div>
+        <div class="box3 box">
+            <div class="box-content">
+                <h2>New arrival in toys</h2>
+                <a href="product.html"><div class="box-img" style="background-image: url('img/box7_image.jpg');"></div></a>
+                <p><a href="product.html">See more</a></p>
+            </div>
+        </div>
+        <div class="box4 box">
+            <div class="box-content">
+                <h2>Discover fasion trands</h2>
+                <a href="product.html"><div class="box-img" style="background-image: url('img/top_photo.jpg');"></div></a>
+                <p><a href="product.html">See more</a></p>
+            </div>
+        </div>
+    </div>    
+
+    </main>
+
+    <footer class="site-footer">
+        <a href="#" class="footer-top">Back to top</a>
+
+        <div class="footer-links-wrap">
+            <div class="footer-links">
+                <h3>Get to Know Us</h3>
+                <a href="#">About Amazon</a>
+                <a href="#">Careers</a>
+                <a href="#">Press Releases</a>
+                <a href="#">Amazon Science</a>
+            </div>
+            <div class="footer-links">
+                <h3>Connect with Us</h3>
+                <a href="#">Facebook</a>
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+            </div>
+            <div class="footer-links">
+                <h3>Make Money with Us</h3>
+                <a href="#">Sell on Amazon</a>
+                <a href="#">Supply to Amazon</a>
+                <a href="#">Become an Affiliate</a>
+                <a href="#">Fulfilment by Amazon</a>
+            </div>
+            <div class="footer-links">
+                <h3>Let Us Help You</h3>
+                <a href="#">Your Account</a>
+                <a href="#">Returns Centre</a>
+                <a href="#">Help</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <img src="img/amazon_logo.png" alt="Amazon Logo">
+            <p>© 2026 Amazon Clone. Built for learning.</p><br>
+            <p>Develop by <a href="https://ishreyash.netlify.app" rel="noopener noreferrer">Shreyash Mate</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
